@@ -41,11 +41,11 @@ window.APLIKASI = [
     nama: "Penjana Memo",
     untuk: "Sediakan memo pelepasan staf dan jemputan kursus, dengan lampiran nama.",
     perlu: "Butiran acara dan senarai nama",
-    dapat: "Memo dalam Word",
+    dapat: "Memo dalam Word atau PDF",
     kategori: "Surat dan memo",
-    pautan: "",
+    pautan: "https://faraanna.github.io/penjana-memo-BKT/",
     gambar: "memo",
-    warna: "#b89bff",
-    cari: "pelepasan jemputan ajk"
+    warna: "#ff9a8b",
+    cari: "pelepasan jemputan ajk mesyuarat makluman arahan memograf"
   },
 ];
