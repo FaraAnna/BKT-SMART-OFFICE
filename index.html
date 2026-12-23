@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BKT Smart Office</title>
+<meta name="claude:search" content="BKT Smart Office ialah portal yang mengumpulkan aplikasi penjana dokumen pejabat dalam satu halaman. Pengguna mencari atau menapis, kemudian membuka aplikasi seperti penjana minit mesyuarat dan penjana kertas kerja. Lukisan pejabat digital pada waktu malam, dengan kad aplikasi berwarna. App launcher, app directory.">
+<meta name="description" content="Aplikasi pejabat digital dengan bantuan AI, dalam satu portal.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b14;--pn:#0f1829;--ln:#26344f;--ink:#eef6fb;--mut:#a9bacd;--cy:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(900px 480px at 85% -8%,#22d3ee2e,transparent),radial-gradient(700px 420px at 0 12%,#2dd4bf1f,transparent),repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 44px),var(--bg)}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 36px;align-items:center;padding-block:28px 24px}
+h1{font:700 clamp(34px,5vw,58px)/1.06 Orbitron,system-ui,sans-serif;margin:0 0 18px;text-wrap:balance}
+header p{margin:0;max-width:44ch;color:var(--mut);font-size:18px}
+#pejabat{display:block;width:100%;height:auto}
+.alat{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+#cari{flex:1 1 280px;max-width:420px;height:48px;padding:0 16px;font:inherit;color:var(--ink);background:var(--pn);border:1px solid #40547a;border-radius:10px}
+#cari::placeholder{color:var(--mut)}
+#tapis{display:flex;flex-wrap:wrap;gap:8px}
+#tapis button{min-height:44px;padding:0 16px;font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--ln);border-radius:99px;cursor:pointer}
+#tapis button:hover{border-color:var(--cy)}
+#tapis [aria-pressed=true]{background:var(--cy);border-color:var(--cy);color:#04202a}
+.ty{transform-box:fill-box;transform-origin:left;animation:ty 7s infinite}
+@keyframes ty{0%,4%{transform:scaleX(0)}18%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.fl{animation:fl 5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-9px)}}
+.nd{animation:nd 2.4s ease-in-out infinite alternate}@keyframes nd{from{opacity:.45}}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr);padding-top:32px}}
+</style>
+<header class="w">
+<div><h1>BKT Smart Office</h1>
+<p>Kerja pejabat yang lebih pantas dengan bantuan AI. Pilih aplikasi, isi butiran, semak, kemudian muat turun.</p></div>
+<svg id="pejabat" viewBox="0 0 640 430" role="img" aria-label="Meja pejabat digital: AI menyusun dokumen pada skrin dan menghasilkan dokumen siap">
+<defs><linearGradient id="lg" x2="0" y2="1"><stop stop-color="#12395a"/><stop offset="1" stop-color="#0d5b69"/></linearGradient><linearGradient id="sk" x2="1" y2="1"><stop stop-color="#0c2440"/><stop offset="1" stop-color="#0b3a4c"/></linearGradient><linearGradient id="lp" x2="0" y2="1"><stop stop-color="#ffc53d" stop-opacity=".5"/><stop offset="1" stop-color="#ffc53d" stop-opacity="0"/></linearGradient></defs>
+<rect x="60" y="14" width="520" height="318" rx="18" fill="url(#lg)"/>
+<circle cx="506" cy="70" r="21" fill="#fff1c9"/>
+<g fill="#0b2a42"><path d="M60 240h44v-60h40v34h30v-86h46v100h36v-54h40v156H60zM344 332V176h34v-40h40v68h34v-50h48v84h34v-34h46v128z"/></g>
+<g fill="#ffd97a"><path d="M114 192h7v9h-7zm14 18h7v9h-7zM184 142h7v9h-7zm16 0h7v9h-7zm-16 22h7v9h-7zm16 44h7v9h-7zM388 150h7v9h-7zm14 20h7v9h-7zM464 168h7v9h-7zm16 0h7v9h-7zm0 22h7v9h-7zm62 32h7v9h-7z"/></g>
+<path d="M233 14v318M407 14v318" stroke="#070b14" stroke-width="7"/><rect x="60" y="14" width="520" height="318" rx="18" fill="none" stroke="#2a4468" stroke-width="7"/>
+<path d="M76 160L18 342h154L112 160z" fill="url(#lp)"/>
+<path d="M66 346h56M94 346v-92L62 206l30-44" fill="none" stroke="#dce8f2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 168l22-28 34 24-10 16z" fill="#ffc53d"/>
+<g><path d="M300 306h40v40h-40z" fill="#93a7bf"/><rect x="262" y="340" width="116" height="9" rx="4" fill="#dce8f2"/><rect x="178" y="98" width="284" height="212" rx="14" fill="#dce8f2"/><rect x="188" y="108" width="264" height="184" rx="7" fill="url(#sk)"/></g>
+<g stroke="#22d3ee" stroke-width="2.5" fill="none" opacity=".8"><path d="M240 200L212 156M240 200L206 206M240 200L216 250M240 200L262 144M240 200L268 254M240 200H312"/></g>
+<g class="nd" fill="#2dd4bf"><circle cx="212" cy="156" r="6"/><circle cx="206" cy="206" r="6"/><circle cx="216" cy="250" r="6"/><circle cx="262" cy="144" r="6"/><circle cx="268" cy="254" r="6"/></g>
+<rect x="215" y="178" width="50" height="44" rx="11" fill="#22d3ee"/><text x="240" y="208" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="700" font-size="21" fill="#04202a">AI</text>
+<rect x="312" y="122" width="118" height="158" rx="5" fill="#fff"/><rect x="342" y="134" width="58" height="7" rx="2" fill="#33415c"/>
+<g fill="#b9c4d3"><rect class="ty" x="324" y="154" width="94" height="6" rx="2"/><rect class="ty" style="animation-delay:.4s" x="324" y="167" width="80" height="6" rx="2"/><rect class="ty" style="animation-delay:1.2s" x="324" y="204" width="94" height="6" rx="2"/><rect class="ty" style="animation-delay:1.6s" x="324" y="217" width="70" height="6" rx="2"/></g>
+<g fill="#22d3ee"><rect class="ty" style="animation-delay:.8s" x="376" y="183" width="42" height="8" rx="2"/><rect class="ty" style="animation-delay:2s" x="376" y="233" width="42" height="8" rx="2"/></g><path d="M324 262h38" stroke="#33415c" stroke-width="3"/>
+<path d="M456 190q34-26 62-14" fill="none" stroke="#ffc53d" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+<g class="fl"><g transform="rotate(7 560 190)"><rect x="512" y="118" width="96" height="126" rx="5" fill="#fff"/><rect x="526" y="132" width="50" height="7" rx="2" fill="#33415c"/><path d="M526 152h68M526 164h56M526 176h68M526 188h48" stroke="#b9c4d3" stroke-width="5"/></g><circle cx="596" cy="236" r="21" fill="#2dd4bf"/><path d="M586 236l7 8 14-16" fill="none" stroke="#04202a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="8" y="346" width="624" height="17" rx="6" fill="#2b4a73"/><path d="M44 363h16v62H44zM580 363h16v62h-16z" fill="#1b3152"/>
+<path d="M222 333h190l12 13H210z" fill="#8fa5bf"/><rect x="432" y="334" width="27" height="12" rx="6" fill="#dce8f2"/>
+<path d="M136 312h38v26a8 8 0 0 1-8 8h-22a8 8 0 0 1-8-8z" fill="#b89bff"/><path d="M174 319h7a7 7 0 0 1 0 15h-7" fill="none" stroke="#b89bff" stroke-width="5"/><path class="nd" d="M148 302q-6-8 0-15M162 302q-6-8 0-15" fill="none" stroke="#dce8f2" stroke-width="3" stroke-linecap="round"/>
+<path d="M532 308h48l-7 38h-34z" fill="#ffc53d"/><path d="M556 308q-36-10-34-44 30 8 34 44zM556 308q-6-40 12-60 18 26-12 60zM556 308q8-28 38-32-4 28-38 32z" fill="#2dd4bf"/>
+<rect x="476" y="330" width="46" height="8" rx="2" fill="#2dd4bf"/><rect x="472" y="338" width="52" height="8" rx="2" fill="#e6eef6"/>
+</svg>
+<div class="alat"><input id="cari" type="search" placeholder="Cari, contohnya minit atau IBC" aria-label="Cari aplikasi" autocomplete="off"><div id="tapis" role="group" aria-label="Tapis ikut kategori"></div></div>
+</header>
+<style>
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;padding-block:8px 40px}
+.k{display:flex;flex-direction:column;overflow:hidden;color:inherit;text-decoration:none;background:var(--pn);border:1px solid var(--ln);border-radius:16px;transition:transform .2s,border-color .2s}
+a.k:hover{transform:translateY(-4px);border-color:var(--c)}
+.g{height:190px;overflow:hidden;background:var(--c);display:grid;justify-items:center;align-items:start;padding-top:24px}
+.g svg{width:210px;height:auto;filter:drop-shadow(0 8px 14px #0005);transition:transform .25s}
+a.k:hover svg{transform:translateY(-10px)}
+.b{flex:1;display:flex;flex-direction:column;padding:20px}
+h2{font-size:21px;line-height:1.25;font-weight:600;margin:0 0 8px}
+.b p{margin:0 0 16px;color:var(--mut)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0 0 20px;font-size:15px}dt{color:var(--mut)}dd{margin:0}
+.x{margin-top:auto;display:grid;place-items:center;min-height:46px;border-radius:10px;font-weight:600;background:var(--c);color:#0a1020}
+.t .g{filter:saturate(.35) brightness(.6)}.t .x{background:none;border:1px dashed #51658b;color:var(--mut)}
+#kosong{padding-block:20px 60px;color:var(--mut);font-size:18px}
+footer{border-top:1px solid var(--ln);padding-block:26px 44px;color:var(--mut);font-size:15px}
+footer p{margin:0 0 8px;max-width:75ch}footer b{color:var(--ink)}
+</style>
+<main class="w"><div id="grid"></div><p id="kosong" role="status" hidden></p></main>
+<footer><div class="w">
+<p><b>Dokumen sulit:</b> pilihan draf AI menghantar teks anda kepada perkhidmatan AI luar. Jangan tampal maklumat sulit tanpa kebenaran.</p>
+<p><b>Semak dahulu:</b> semak nama, angka dan tarikh sebelum dokumen diedarkan.</p>
+</div></footer>
+<script src="aplikasi.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const A=Array.isArray(window.APLIKASI)?window.APLIKASI.filter(a=>a&&a.nama):null;
+const r=(x,y,w,h=5,f='#b9c4d3')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="${f}"/>`, D='#33415c';
+// Lukisan dokumen bagi setiap jenis
+const G={
+ minit:c=>r(65,18,80,7,D)+r(80,30,50)+[50,92,134].map(y=>r(18,y,8,6,D)+r(34,y,150)+r(34,y+10,132)+r(128,y+22,56,7,c)).join(''),
+ jadual:c=>r(50,16,110,7,D)+[0,1,2,3,4,5].map(i=>`<path d="M18 ${34+i*24}h174v24H18zM38 ${34+i*24}v24M92 ${34+i*24}v24" fill="none" stroke="#8b98ac"/>`+r(25,43+i*24,6,6,D)+r(45,43+i*24,38,6,i==3?c:D)+r(99,40+i*24,82)+r(99,49+i*24,58)).join(''),
+ memo:c=>r(18,18,62,12,D)+[0,1,2].map(i=>r(18,44+i*13,30,5,D)+r(58,44+i*13,90-i*14)).join('')+r(18,86,174,3,c)+[0,1,2,3,4].map(i=>r(18,102+i*12,i==4?96:174)).join(''),
+ borang:c=>r(18,18,96,8,D)+[0,1,2,3].map(i=>`<rect x="18" y="${42+i*30}" width="16" height="16" rx="3" fill="${i<2?c:'none'}" stroke="#8b98ac"/>`+r(44,44+i*30,138-i*12)+r(44,53+i*30,90)).join(''),
+ carta:c=>r(18,18,96,8,D)+[40,66,52,92,76].map((h,i)=>r(24+i*34,150-h,22,h,i==3?c:'#b9c4d3')).join('')+r(18,151,174,2,D),
+ surat:c=>r(18,18,70)+r(18,28,54)+r(130,18,62)+r(18,56,120,7,c)+[0,1,2,3,4,5].map(i=>r(18,76+i*13,i==5?90:174)).join('')
+};
+const lukis=a=>`<svg viewBox="0 0 210 190" aria-hidden="true"><rect width="210" height="290" rx="4" fill="#fff"/>${(G[a.gambar]||G.surat)(esc(a.warna))}</svg>`;
+let kat='';
+const kad=a=>{const ada=/^https?:\/\//.test(a.pautan||''),t=ada?'a':'div';
+ return `<${t} class="k${ada?'':' t'}" style="--c:${/^#[0-9a-f]{3,8}$/i.test(a.warna)?a.warna:'#22d3ee'}"${ada?` href="${esc(a.pautan)}"`:''}><div class="g">${lukis(a)}</div><div class="b"><h2>${esc(a.nama)}</h2><p>${esc(a.untuk)}</p><dl>${a.perlu?`<dt>Sediakan</dt><dd>${esc(a.perlu)}</dd>`:''}${a.dapat?`<dt>Hasil</dt><dd>${esc(a.dapat)}</dd>`:''}</dl><span class="x">${ada?'Buka aplikasi':'Akan datang'}</span></div></${t}>`};
+const papar=()=>{
+ const q=$('cari').value.toLowerCase().split(/\s+/).filter(Boolean);
+ const s=A.filter(a=>(!kat||a.kategori===kat)&&q.every(w=>[a.nama,a.untuk,a.perlu,a.dapat,a.kategori,a.cari].join(' ').toLowerCase().includes(w)));
+ $('grid').innerHTML=s.map(kad).join('');
+ $('kosong').hidden=s.length>0;$('kosong').textContent='Tiada aplikasi yang sepadan. Cuba perkataan lain atau pilih Semua.';
+};
+if(!A){$('kosong').hidden=false;$('kosong').textContent='Senarai aplikasi tidak dapat dibaca. Semak koma dan tanda petik dalam fail aplikasi.js.'}
+else{
+ const K=[...new Set(A.map(a=>a.kategori).filter(Boolean))];
+ if(K.length>1){$('tapis').innerHTML=['',...K].map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${!k}">${esc(k||'Semua')}</button>`).join('');
+ $('tapis').onclick=e=>{const b=e.target.closest('button');if(!b)return;kat=b.dataset.k;for(const x of $('tapis').children)x.setAttribute('aria-pressed',x===b);papar()}}
+ $('cari').oninput=papar;papar();
+}
+}
+</script></body></html>
