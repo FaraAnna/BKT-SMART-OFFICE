@@ -101,13 +101,13 @@ dialog{color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);padding:14px 20px;border-radius:12px;background:#2dd4bf;color:#04202a;font-weight:600}
 </style>
 <dialog id="dCad" aria-labelledby="cT"><form id="fCad">
-<h2 id="cT">Cadangkan aplikasi</h2><p>Kerja pejabat mana yang patut dipermudahkan? Cadangan dihantar terus kepada pembina portal.</p>
+<h2 id="cT">Cadangkan aplikasi</h2><p>Kerja pejabat mana yang patut dipermudahkan? Cadangan dihantar terus kepada pembina portal. Semua ruangan wajib diisi.</p>
 <label>Aplikasi yang diperlukan<input id="cN" maxlength="150" required placeholder="Contohnya, penjana laporan program"></label>
 <label>Masalah yang mahu diselesaikan<textarea id="cM" rows="3" maxlength="900" required placeholder="Bagaimana kerja ini dibuat sekarang, dan apa yang mengambil masa?"></textarea></label>
 <div class="g2"><label>Kekerapan<select id="cK"><option>Tidak pasti</option><option>Setiap hari</option><option>Setiap minggu</option><option>Setiap bulan</option><option>Beberapa kali setahun</option></select></label>
-<label>Unit atau pusat <small>(tidak wajib)</small><input id="cU" maxlength="60"></label>
-<label>Nama <small>(tidak wajib)</small><input id="cD" maxlength="100" autocomplete="name"></label>
-<label>Emel <small>(jika mahu dibalas)</small><input id="cE" type="email" maxlength="120" autocomplete="email"></label></div>
+<label>Unit atau pusat<input id="cU" required maxlength="60"></label>
+<label>Nama<input id="cD" required maxlength="100" autocomplete="name"></label>
+<label>Emel<input id="cE" required type="email" maxlength="120" autocomplete="email"></label></div>
 <div class="jr" aria-hidden="true"><label>Laman web<input id="cL" tabindex="-1" autocomplete="off"></label></div>
 <p id="cR" role="alert" hidden></p>
 <div class="lj"><button class="bt" type="button" id="cX">Batal</button><button class="bt u" id="cH">Hantar cadangan</button></div>
@@ -158,7 +158,7 @@ const ralat=t=>{$('cR').textContent=t;$('cR').hidden=!t};
 const bukaCad=()=>{ralat('');if(!$('cN').value&&$('cari').value.trim()&&!document.querySelector('a.k,.t'))$('cN').value=$('cari').value.trim();$('dCad').showModal();$('cN').focus()};
 $('bCad').onclick=bukaCad;$('grid').onclick=e=>{if(e.target.closest('[data-cad]'))bukaCad()};$('cX').onclick=()=>$('dCad').close();
 $('fCad').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim(),h=$('cH');
- if(v('cN').length<3||v('cM').length<3)return ralat('Isi nama aplikasi dan masalahnya dahulu.');
+ if(v('cN').length<3||v('cM').length<3||!v('cU')||!v('cD')||!v('cE'))return ralat('Isi semua ruangan dahulu.');
  h.disabled=true;h.textContent='Menghantar…';ralat('');
  try{const j=await(await fetch(HANTAR,{method:'POST',body:JSON.stringify({jenis:'Cadangan aplikasi',komen:`${v('cN')}\nMasalah: ${v('cM')}\nKekerapan: ${v('cK')}`,nama:v('cD'),emel:v('cE'),laman:$('cL').value,langkah:v('cU'),kertas:'BKT Smart Office',peranti:innerWidth<760?'Telefon / tablet':'Komputer'})})).json();
   if(!j.ok)throw j;$('cN').value=$('cM').value='';$('dCad').close();toast('Terima kasih. Cadangan anda sudah dihantar.')}
