@@ -28,11 +28,15 @@ header p{margin:0;max-width:44ch;color:var(--mut);font-size:18px}
 @keyframes ty{0%,4%{transform:scaleX(0)}18%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 .fl{animation:fl 5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-9px)}}
 .nd{animation:nd 2.4s ease-in-out infinite alternate}@keyframes nd{from{opacity:.45}}
+.bt{min-height:46px;padding:0 20px;font:inherit;font-weight:600;border-radius:10px;border:1px solid #51658b;background:none;color:var(--ink);cursor:pointer}
+.bt:hover{border-color:var(--cy)}.bt.u{background:var(--cy);border-color:var(--cy);color:#04202a}.bt:disabled{opacity:.6;cursor:wait}
+.dua{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 @media(max-width:760px){header{grid-template-columns:minmax(0,1fr);padding-top:32px}}
 </style>
 <header class="w">
 <div><h1>BKT Smart Office</h1>
-<p>Kerja pejabat yang lebih pantas dengan bantuan AI. Pilih aplikasi, isi butiran, semak, kemudian muat turun.</p></div>
+<p>Kerja pejabat yang lebih pantas dengan bantuan AI. Pilih aplikasi, isi butiran, semak, kemudian muat turun.</p>
+<div class="dua"><button class="bt u" type="button" id="bTour">Tunjuk cara guna</button><button class="bt" type="button" id="bCad">Cadangkan aplikasi</button></div></div>
 <svg id="pejabat" viewBox="0 0 640 430" role="img" aria-label="Meja pejabat digital: AI menyusun dokumen pada skrin dan menghasilkan dokumen siap">
 <defs><linearGradient id="lg" x2="0" y2="1"><stop stop-color="#12395a"/><stop offset="1" stop-color="#0d5b69"/></linearGradient><linearGradient id="sk" x2="1" y2="1"><stop stop-color="#0c2440"/><stop offset="1" stop-color="#0b3a4c"/></linearGradient><linearGradient id="lp" x2="0" y2="1"><stop stop-color="#ffc53d" stop-opacity=".5"/><stop offset="1" stop-color="#ffc53d" stop-opacity="0"/></linearGradient></defs>
 <rect x="60" y="14" width="520" height="318" rx="18" fill="url(#lg)"/>
@@ -72,11 +76,44 @@ h2{font-size:21px;line-height:1.25;font-weight:600;margin:0 0 8px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0 0 20px;font-size:15px}dt{color:var(--mut)}dd{margin:0}
 .x{margin-top:auto;display:grid;place-items:center;min-height:46px;border-radius:10px;font-weight:600;background:var(--c);color:#0a1020}
 .t .g{filter:saturate(.35) brightness(.6)}.t .x{background:none;border:1px dashed #51658b;color:var(--mut)}
-#kosong{padding-block:20px 60px;color:var(--mut);font-size:18px}
+.cad{grid-column:1/-1;flex-flow:row wrap;align-items:center;gap:6px 24px;padding:24px;border:2px dashed #51658b;background:none}.cad h2{margin:0}.cad p{margin:0;color:var(--mut);flex:1 1 260px}
+#kosong{padding-block:0 60px;margin:0;color:var(--mut);font-size:18px}
 footer{border-top:1px solid var(--ln);padding-block:26px 44px;color:var(--mut);font-size:15px}
 footer p{margin:0 0 8px;max-width:75ch}footer b{color:var(--ink)}
 </style>
 <main class="w"><div id="grid"></div><p id="kosong" role="status" hidden></p></main>
+<style>
+dialog{color:var(--ink)}
+#dCad{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px;background:var(--pn);border:1px solid #40547a;border-radius:16px}
+#dCad::backdrop{background:#03060ccc}
+#dCad p{margin:0 0 4px;color:var(--mut)}#dCad h2{font-size:23px}
+#dCad label{display:block;margin-top:14px;font-weight:500}#dCad small{font-weight:400;font-size:14px;color:var(--mut)}
+#dCad :is(input,textarea,select){display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid #40547a;border-radius:9px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+#dCad .lj,.tk .lj{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;margin-top:20px}
+#cR{margin-top:14px!important;color:#ffb39a!important}
+.jr{position:absolute;left:-9999px}
+#dTour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden}
+#dTour::backdrop{background:none}
+#ring{position:absolute;border-radius:14px;outline:3px solid var(--cy);box-shadow:0 0 0 9999px #03060cd9;transition:all .25s}
+.tk{position:absolute;width:min(360px,calc(100% - 24px));padding:20px;background:#15233b;border:1px solid var(--cy);border-radius:14px}
+.tk h2{font-size:20px}.tk p{margin:0;color:#d3dfeb}.tk .lj span{margin-right:auto;color:var(--mut);font-size:15px}.tk .bt{padding:0 15px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);padding:14px 20px;border-radius:12px;background:#2dd4bf;color:#04202a;font-weight:600}
+</style>
+<dialog id="dCad" aria-labelledby="cT"><form id="fCad">
+<h2 id="cT">Cadangkan aplikasi</h2><p>Kerja pejabat mana yang patut dipermudahkan? Cadangan dihantar terus kepada pembina portal.</p>
+<label>Aplikasi yang diperlukan<input id="cN" maxlength="150" required placeholder="Contohnya, penjana laporan program"></label>
+<label>Masalah yang mahu diselesaikan<textarea id="cM" rows="3" maxlength="900" required placeholder="Bagaimana kerja ini dibuat sekarang, dan apa yang mengambil masa?"></textarea></label>
+<div class="g2"><label>Kekerapan<select id="cK"><option>Tidak pasti</option><option>Setiap hari</option><option>Setiap minggu</option><option>Setiap bulan</option><option>Beberapa kali setahun</option></select></label>
+<label>Unit atau pusat <small>(tidak wajib)</small><input id="cU" maxlength="60"></label>
+<label>Nama <small>(tidak wajib)</small><input id="cD" maxlength="100" autocomplete="name"></label>
+<label>Emel <small>(jika mahu dibalas)</small><input id="cE" type="email" maxlength="120" autocomplete="email"></label></div>
+<div class="jr" aria-hidden="true"><label>Laman web<input id="cL" tabindex="-1" autocomplete="off"></label></div>
+<p id="cR" role="alert" hidden></p>
+<div class="lj"><button class="bt" type="button" id="cX">Batal</button><button class="bt u" id="cH">Hantar cadangan</button></div>
+</form></dialog>
+<dialog id="dTour" aria-labelledby="tT"><div id="ring"></div><div class="tk" id="tk"><h2 id="tT"></h2><p id="tP" aria-live="polite"></p><div class="lj"><span id="tN"></span><button class="bt" type="button" id="tB"></button><button class="bt u" type="button" id="tS"></button></div></div></dialog>
+<div id="toast" role="status" hidden></div>
 <footer><div class="w">
 <p><b>Dokumen sulit:</b> pilihan draf AI menghantar teks anda kepada perkhidmatan AI luar. Jangan tampal maklumat sulit tanpa kebenaran.</p>
 <p><b>Semak dahulu:</b> semak nama, angka dan tarikh sebelum dokumen diedarkan.</p>
@@ -103,7 +140,7 @@ const kad=a=>{const ada=/^https?:\/\//.test(a.pautan||''),t=ada?'a':'div';
 const papar=()=>{
  const q=$('cari').value.toLowerCase().split(/\s+/).filter(Boolean);
  const s=A.filter(a=>(!kat||a.kategori===kat)&&q.every(w=>[a.nama,a.untuk,a.perlu,a.dapat,a.kategori,a.cari].join(' ').toLowerCase().includes(w)));
- $('grid').innerHTML=s.map(kad).join('');
+ $('grid').innerHTML=s.map(kad).join('')+'<div class="k cad"><h2>Tiada aplikasi yang anda cari?</h2><p>Beritahu kami kerja yang mahu dipermudahkan.</p><button class="bt" type="button" data-cad>Cadangkan aplikasi</button></div>';
  $('kosong').hidden=s.length>0;$('kosong').textContent='Tiada aplikasi yang sepadan. Cuba perkataan lain atau pilih Semua.';
 };
 if(!A){$('kosong').hidden=false;$('kosong').textContent='Senarai aplikasi tidak dapat dibaca. Semak koma dan tanda petik dalam fail aplikasi.js.'}
@@ -113,5 +150,48 @@ else{
  $('tapis').onclick=e=>{const b=e.target.closest('button');if(!b)return;kat=b.dataset.k;for(const x of $('tapis').children)x.setAttribute('aria-pressed',x===b);papar()}}
  $('cari').oninput=papar;papar();
 }
+
+/* ---------- cadangan aplikasi: masuk ke Google Sheet maklum balas yang sama dengan Penjana Kertas Kerja ---------- */
+const HANTAR='https://script.google.com/macros/s/AKfycbwvp7-DDbYfCHVmAiJclxSooMwgf0xsmzYskHsLucRdn7f1C3X2ZztJKILo1mCnft4-PA/exec';
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,5000)};
+const ralat=t=>{$('cR').textContent=t;$('cR').hidden=!t};
+const bukaCad=()=>{ralat('');if(!$('cN').value&&$('cari').value.trim()&&!document.querySelector('a.k,.t'))$('cN').value=$('cari').value.trim();$('dCad').showModal();$('cN').focus()};
+$('bCad').onclick=bukaCad;$('grid').onclick=e=>{if(e.target.closest('[data-cad]'))bukaCad()};$('cX').onclick=()=>$('dCad').close();
+$('fCad').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim(),h=$('cH');
+ if(v('cN').length<3||v('cM').length<3)return ralat('Isi nama aplikasi dan masalahnya dahulu.');
+ h.disabled=true;h.textContent='Menghantar…';ralat('');
+ try{const j=await(await fetch(HANTAR,{method:'POST',body:JSON.stringify({jenis:'Cadangan aplikasi',komen:`${v('cN')}\nMasalah: ${v('cM')}\nKekerapan: ${v('cK')}`,nama:v('cD'),emel:v('cE'),laman:$('cL').value,langkah:v('cU'),kertas:'BKT Smart Office',peranti:innerWidth<760?'Telefon / tablet':'Komputer'})})).json();
+  if(!j.ok)throw j;$('cN').value=$('cM').value='';$('dCad').close();toast('Terima kasih. Cadangan anda sudah dihantar.')}
+ catch(x){ralat(x?.sebab==='sibuk'?'Terlalu banyak cadangan buat masa ini. Cuba lagi sebentar lagi.':location.hostname.endsWith('github.io')?'Cadangan tidak dapat dihantar. Semak internet dan cuba lagi. Isian anda masih ada di sini.':'Penghantaran hanya berfungsi pada alamat portal di faraanna.github.io.')}
+ h.disabled=false;h.textContent='Hantar cadangan'};
+
+/* ---------- tour ---------- */
+const T=[
+ [null,'Selamat datang ke BKT Smart Office','Semua aplikasi pejabat dikumpulkan di sini. Tour ini mengambil masa kurang seminit.'],
+ ['#cari','Cari aplikasi','Taip nama dokumen atau perkataan berkaitan, contohnya minit, memo atau IBC.'],
+ ['#tapis','Tapis ikut kategori','Tekan satu kategori untuk melihat aplikasi berkaitan sahaja. Tekan Semua untuk kembali.'],
+ ['a.k dl','Semak apa yang perlu disediakan','Setiap kad menunjukkan bahan yang perlu ada dan hasil yang anda akan dapat.'],
+ ['a.k .x','Buka aplikasi','Tekan butang ini untuk mula. Dalam aplikasi, tekan Kembali ke portal untuk balik ke sini.'],
+ ['#bCad','Cadangkan aplikasi','Ada kerja lain yang mahu dipermudahkan? Hantar cadangan anda melalui butang ini.']
+];
+let ti=0,TT=T;
+const letak=()=>{const [q,t,p]=TT[ti],el=q&&document.querySelector(q),k=$('tk'),r=$('ring').style;
+ $('tT').textContent=t;$('tP').textContent=p;$('tN').textContent=`${ti+1} / ${TT.length}`;$('tB').textContent=ti?'Kembali':'Langkau';$('tS').textContent=ti===TT.length-1?'Selesai':ti?'Seterusnya':'Mula tour';
+ const W=$('dTour').clientWidth,H=$('dTour').clientHeight;
+ if(!el){r.cssText=`left:${W/2}px;top:${H/2}px;width:0;height:0;outline:0`;k.style.left=(W-k.offsetWidth)/2+'px';k.style.top=(H-k.offsetHeight)/2+'px';return}
+ el.scrollIntoView({block:'center',behavior:'instant'});const b=el.getBoundingClientRect();
+ r.cssText=`left:${b.left-8}px;top:${b.top-8}px;width:${b.width+16}px;height:${b.height+16}px`;
+ const bawah=b.bottom+22,atas=b.top-22-k.offsetHeight;
+ k.style.left=Math.max(12,Math.min(b.left-8,W-k.offsetWidth-12))+'px';
+ k.style.top=Math.max(12,bawah+k.offsetHeight<H-12?bawah:atas)+'px'};
+const mulaTour=()=>{if(A){$('cari').value='';$('tapis').firstElementChild?.click();papar()}TT=T.filter(x=>!x[0]||document.querySelector(x[0])?.offsetHeight);ti=0;$('dTour').showModal();letak();$('tS').focus()};
+$('bTour').onclick=mulaTour;
+$('tS').onclick=()=>{if(ti===TT.length-1)return $('dTour').close();ti++;letak()};
+$('tB').onclick=()=>{if(!ti)return $('dTour').close();ti--;letak()};
+$('dTour').onclose=()=>{try{localStorage.setItem('bso-tour','1')}catch{}scrollTo({top:0,behavior:'instant'})};
+addEventListener('resize',()=>{if($('dTour').open)letak()});
+// Kali pertama sahaja, tour dibuka sendiri
+let pernah=true;try{pernah=!!localStorage.getItem('bso-tour')}catch{}
+if(!pernah&&A)mulaTour();
 }
 </script></body></html>
