@@ -17,6 +17,7 @@
    drama     (pilihan) Cerita pendek di bahagian atas portal. Tanpa drama, aplikasi tetap dipaparkan.
      pilihan   Tulisan pada butang "Apa drama anda hari ini?"
      tajuk     Tajuk episod
+     umpan     Ayat pendek pada kad drama di telefon
      babak     Senarai baris [siapa, teks]. siapa:
                "masa"  waktu kejadian        "aku"   Aina bercakap (kanan)
                "bos"   Ketua bercakap         "din"   Din, rakan sekerja, bercakap
@@ -38,6 +39,7 @@ window.APLIKASI = [
     drama: {
       pilihan: "Bos minta minit",
       tajuk: "Rakaman 2 Jam",
+      umpan: "Minit nak esok pagi. Rakaman 2 jam. 😭",
       babak: [
         ["masa", "Khamis, 4.45 petang"],
         ["bos", "Aina, minit Senat hari tu boleh bagi esok pagi?"],
@@ -68,6 +70,7 @@ window.APLIKASI = [
     drama: {
       pilihan: "Kos tak sama",
       tajuk: "FINAL_betul2_final",
+      umpan: "FINAL, FINAL2, FINAL_betul2. Yang mana satu? 😵",
       babak: [
         ["masa", "Isnin, 9.10 pagi"],
         ["bos", "Aina, kertas kerja program dah siap?"],
@@ -98,6 +101,7 @@ window.APLIKASI = [
     drama: {
       pilihan: "Memo sebelum lunch",
       tajuk: "Memo Kena Keluar Hari Ini",
+      umpan: "34 nama. 8 minit lagi sebelum lunch. 😶",
       babak: [
         ["masa", "Rabu, 11.52 pagi"],
         ["bos", "Memo pelepasan AJK keluar sebelum lunch ya."],
